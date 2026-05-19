@@ -1,0 +1,16 @@
+services:
+  blog-client-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000/api/v1}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3002}
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "${CLIENT_WEB_PORT:-3002}:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    command: pnpm dev --hostname 0.0.0.0 --port 3000
